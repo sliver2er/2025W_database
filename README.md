@@ -14,12 +14,14 @@ A modern, real-time MySQL database management tool built with React and Node.js.
 ## Tech Stack
 
 ### Backend
+
 - Node.js + Express
 - TypeScript
 - MySQL2 (with connection pooling)
 - CORS enabled
 
 ### Frontend
+
 - React 18
 - TypeScript
 - Vite
@@ -59,6 +61,7 @@ mysql-gui-manager/
 ## Installation
 
 ### Prerequisites
+
 - Node.js >= 18.0.0
 - Yarn >= 1.22.0
 - MySQL Server
@@ -66,11 +69,13 @@ mysql-gui-manager/
 ### Setup
 
 1. **Clone the repository**
+
    ```bash
    cd /Users/wooseunghyun/Dev/2025W_database
    ```
 
 2. **Install dependencies**
+
    ```bash
    yarn install:all
    ```
@@ -78,6 +83,7 @@ mysql-gui-manager/
 3. **Configure environment variables**
 
    Server (create `server/.env`):
+
    ```env
    DB_HOST=localhost
    DB_USER=root
@@ -87,11 +93,13 @@ mysql-gui-manager/
    ```
 
    Client (create `client/.env`):
+
    ```env
    VITE_API_URL=http://localhost:3000/api
    ```
 
 4. **Start the development servers**
+
    ```bash
    # Start both server and client
    yarn dev
@@ -112,6 +120,7 @@ mysql-gui-manager/
 ### Production
 
 1. **Build the client**
+
    ```bash
    yarn build
    ```
@@ -124,33 +133,39 @@ mysql-gui-manager/
 ## API Endpoints
 
 ### Tables
+
 - `GET /api/tables` - Get all tables
 - `GET /api/tables/:tableName/columns` - Get table columns
 - `GET /api/tables/:tableName/data?page=1&limit=50` - Get table data (paginated)
 
 ### Data Operations
+
 - `POST /api/data/:tableName` - Insert data
 - `PUT /api/data/:tableName` - Update data
 - `DELETE /api/data/:tableName` - Delete data
 - `GET /api/data/:tableName/row` - Get single row
 
 ### Query
+
 - `POST /api/query` - Execute SQL query
 
 ## Features
 
 ### Dashboard
+
 - Overview of all tables
 - Total tables and rows count
 - Quick navigation to table views
 
 ### Table View
+
 - Paginated data grid
 - Column information (type, keys)
 - Delete rows functionality
 - Responsive design
 
 ### Query Editor
+
 - Execute custom SQL queries
 - View query results in table format
 - Error handling and validation

@@ -22,7 +22,9 @@ const QueryPage = () => {
       const data = await queryApi.executeQuery(query);
       setResult(data);
     } catch (err: any) {
-      setError(err.response?.data?.error || err.message || 'Query execution failed');
+      setError(
+        err.response?.data?.error || err.message || 'Query execution failed'
+      );
     } finally {
       setIsLoading(false);
     }

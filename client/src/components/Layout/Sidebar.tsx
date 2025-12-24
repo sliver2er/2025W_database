@@ -4,7 +4,11 @@ import { tablesApi } from '../../services/api';
 import './Sidebar.css';
 
 const Sidebar = () => {
-  const { data: tables, isLoading, error } = useQuery({
+  const {
+    data: tables,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ['tables'],
     queryFn: tablesApi.getTables,
   });
@@ -15,7 +19,9 @@ const Sidebar = () => {
         <h3 className="sidebar-title">Tables</h3>
         {isLoading && <div className="sidebar-loading">Loading...</div>}
         {error && <div className="sidebar-error">Error loading tables</div>}
-        {tables && tables.length === 0 && <div className="sidebar-empty">No tables found</div>}
+        {tables && tables.length === 0 && (
+          <div className="sidebar-empty">No tables found</div>
+        )}
         {tables && tables.length > 0 && (
           <ul className="table-list">
             {tables.map((table) => (

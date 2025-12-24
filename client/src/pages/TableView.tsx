@@ -24,8 +24,13 @@ const TableView = () => {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: ({ tableName, where }: { tableName: string; where: Record<string, any> }) =>
-      dataApi.deleteData(tableName, where),
+    mutationFn: ({
+      tableName,
+      where,
+    }: {
+      tableName: string;
+      where: Record<string, any>;
+    }) => dataApi.deleteData(tableName, where),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tableData', tableName] });
       queryClient.invalidateQueries({ queryKey: ['tables'] });
@@ -85,7 +90,9 @@ const TableView = () => {
                 Page {page} of {tableData.totalPages}
               </span>
               <button
-                onClick={() => setPage((p) => Math.min(tableData.totalPages, p + 1))}
+                onClick={() =>
+                  setPage((p) => Math.min(tableData.totalPages, p + 1))
+                }
                 disabled={page === tableData.totalPages}
                 className="pagination-btn"
               >

@@ -43,10 +43,7 @@ const DataGrid = ({ data, columns, onDelete }: DataGridProps) => {
               ))}
               {onDelete && (
                 <td className="actions-cell">
-                  <button
-                    className="delete-btn"
-                    onClick={() => onDelete(row)}
-                  >
+                  <button className="delete-btn" onClick={() => onDelete(row)}>
                     Delete
                   </button>
                 </td>

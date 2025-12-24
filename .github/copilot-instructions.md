@@ -1,28 +1,28 @@
 - [x] Verify that the copilot-instructions.md file in the .github directory is created.
 
 - [x] Clarify Project Requirements
-	Node.js Express app with MySQL integration
+      Node.js Express app with MySQL integration
 
 - [x] Scaffold the Project
-	Created package.json, installed express and mysql, created app.js
+      Created package.json, installed express and mysql, created app.js
 
 - [x] Customize the Project
-	Added DB connection code and route to display products
+      Added DB connection code and route to display products
 
 - [ ] Install Required Extensions
-	No extensions needed
+      No extensions needed
 
 - [x] Compile the Project
-	npm install completed
+      npm install completed
 
 - [ ] Create and Run Task
-	No tasks.json needed
+      No tasks.json needed
 
 - [ ] Launch the Project
-	Ready to run with npm start
+      Ready to run with npm start
 
 - [x] Ensure Documentation is Complete
-	README.md created
+      README.md created
 
 - Work through each checklist item systematically.
 - Keep communication concise and focused.

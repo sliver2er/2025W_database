@@ -13,13 +13,25 @@
     "dev:client": "yarn workspace client dev",
     "install:all": "yarn install",
     "build": "yarn workspace client build",
-    "start": "yarn workspace server start"
+    "start": "yarn workspace server start",
+    "lint": "yarn workspaces run lint",
+    "lint:fix": "yarn workspaces run lint --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,css,md}\""
   },
-  "keywords": ["mysql", "database", "gui", "admin"],
+  "keywords": [
+    "mysql",
+    "database",
+    "gui",
+    "admin"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "prettier": "^3.7.4"
   },
   "engines": {
     "node": ">=18.0.0",
