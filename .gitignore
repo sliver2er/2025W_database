@@ -47,3 +47,5 @@ lerna-debug.log*
 
 # TypeScript
 *.tsbuildinfo
+
+CLAUDE.md
