@@ -12,7 +12,10 @@ export const getTables = async (req: Request, res: Response): Promise<void> => {
 };
 
 // 테이블 컬럼 정보 조회
-export const getTableColumns = async (req: Request, res: Response): Promise<void> => {
+export const getTableColumns = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   try {
     const { tableName } = req.params;
     const columns = await tableService.getTableColumns(tableName);
@@ -23,7 +26,10 @@ export const getTableColumns = async (req: Request, res: Response): Promise<void
 };
 
 // 테이블 데이터 조회 (페이지네이션)
-export const getTableData = async (req: Request, res: Response): Promise<void> => {
+export const getTableData = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   try {
     const { tableName } = req.params;
     const page = parseInt(req.query.page as string) || 1;

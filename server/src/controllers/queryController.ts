@@ -2,7 +2,10 @@ import { Request, Response } from 'express';
 import * as queryService from '../services/queryService';
 
 // SQL 쿼리 실행
-export const executeQuery = async (req: Request, res: Response): Promise<void> => {
+export const executeQuery = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   try {
     const { query } = req.body;
 

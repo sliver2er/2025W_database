@@ -2,7 +2,10 @@ import { Request, Response } from 'express';
 import * as dataService from '../services/dataService';
 
 // 데이터 추가
-export const createData = async (req: Request, res: Response): Promise<void> => {
+export const createData = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   try {
     const { tableName } = req.params;
     const data = req.body;
@@ -19,7 +22,10 @@ export const createData = async (req: Request, res: Response): Promise<void> => 
 };
 
 // 데이터 수정
-export const updateData = async (req: Request, res: Response): Promise<void> => {
+export const updateData = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   try {
     const { tableName } = req.params;
     const { data, where } = req.body;
@@ -44,7 +50,10 @@ export const updateData = async (req: Request, res: Response): Promise<void> => 
 };
 
 // 데이터 삭제
-export const deleteData = async (req: Request, res: Response): Promise<void> => {
+export const deleteData = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   try {
     const { tableName } = req.params;
     const where = req.body;
@@ -69,7 +78,10 @@ export const deleteData = async (req: Request, res: Response): Promise<void> => 
 };
 
 // 단일 행 조회
-export const getRowById = async (req: Request, res: Response): Promise<void> => {
+export const getRowById = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   try {
     const { tableName } = req.params;
     const where = req.query;

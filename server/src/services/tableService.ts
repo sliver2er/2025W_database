@@ -36,7 +36,9 @@ export const getAllTables = async (): Promise<TableInfo[]> => {
 };
 
 // 특정 테이블의 컬럼 정보 조회
-export const getTableColumns = async (tableName: string): Promise<ColumnInfo[]> => {
+export const getTableColumns = async (
+  tableName: string
+): Promise<ColumnInfo[]> => {
   const [rows] = await pool.query<RowDataPacket[]>('DESCRIBE ??', [tableName]);
   return rows as ColumnInfo[];
 };
@@ -46,7 +48,12 @@ export const getTableData = async (
   tableName: string,
   page: number = 1,
   limit: number = 50
-): Promise<{ data: any[]; total: number; page: number; totalPages: number }> => {
+): Promise<{
+  data: any[];
+  total: number;
+  page: number;
+  totalPages: number;
+}> => {
   const offset = (page - 1) * limit;
 
   const [countResult] = await pool.query<RowDataPacket[]>(

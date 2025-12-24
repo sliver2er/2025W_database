@@ -15,7 +15,11 @@ export const executeQuery = async (sqlQuery: string): Promise<QueryResult> => {
     const trimmedQuery = sqlQuery.trim().toUpperCase();
 
     // SELECT 쿼리
-    if (trimmedQuery.startsWith('SELECT') || trimmedQuery.startsWith('SHOW') || trimmedQuery.startsWith('DESCRIBE')) {
+    if (
+      trimmedQuery.startsWith('SELECT') ||
+      trimmedQuery.startsWith('SHOW') ||
+      trimmedQuery.startsWith('DESCRIBE')
+    ) {
       const [rows, fields] = await pool.query<RowDataPacket[]>(sqlQuery);
       return {
         rows,
@@ -37,7 +41,9 @@ export const executeQuery = async (sqlQuery: string): Promise<QueryResult> => {
 };
 
 // 쿼리 유효성 검증 (기본적인 검증)
-export const validateQuery = (sqlQuery: string): { valid: boolean; error?: string } => {
+export const validateQuery = (
+  sqlQuery: string
+): { valid: boolean; error?: string } => {
   const trimmedQuery = sqlQuery.trim();
 
   if (!trimmedQuery) {
