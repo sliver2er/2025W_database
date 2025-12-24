@@ -1,0 +1,104 @@
+.data-grid-wrapper {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.data-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.data-grid thead {
+  background: #f8fafc;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.data-grid th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.column-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.column-name {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.column-type {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.key-badge {
+  display: inline-block;
+  background: #3b82f6;
+  color: white;
+  font-size: 0.625rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.data-grid td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-grid tbody tr:hover {
+  background: #f8fafc;
+}
+
+.null-value {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.no-data {
+  padding: 48px;
+  text-align: center;
+  color: #64748b;
+  background: white;
+  border-radius: 8px;
+}
+
+.actions-header {
+  width: 100px;
+}
+
+.actions-cell {
+  text-align: center;
+}
+
+.delete-btn {
+  padding: 6px 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}

@@ -1,0 +1,67 @@
+.sidebar {
+  width: 250px;
+  background-color: white;
+  border-right: 1px solid #e2e8f0;
+  padding: 24px 0;
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  padding: 0 16px;
+}
+
+.sidebar-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.sidebar-loading,
+.sidebar-error,
+.sidebar-empty {
+  font-size: 0.875rem;
+  color: #64748b;
+  padding: 8px 0;
+}
+
+.sidebar-error {
+  color: #ef4444;
+}
+
+.table-list {
+  list-style: none;
+}
+
+.table-list li {
+  margin-bottom: 4px;
+}
+
+.table-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #334155;
+  transition: background-color 0.2s;
+}
+
+.table-link:hover {
+  background-color: #f1f5f9;
+}
+
+.table-name {
+  font-weight: 500;
+}
+
+.table-count {
+  font-size: 0.75rem;
+  color: #64748b;
+  background-color: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 12px;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "mysql-gui-manager",
+  "version": "1.0.0",
+  "description": "MySQL Database GUI Management Tool",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace server dev\" \"yarn workspace client dev\"",
+    "dev:server": "yarn workspace server dev",
+    "dev:client": "yarn workspace client dev",
+    "install:all": "yarn install",
+    "build": "yarn workspace client build",
+    "start": "yarn workspace server start"
+  },
+  "keywords": ["mysql", "database", "gui", "admin"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "yarn": ">=1.22.0"
+  }
+}
