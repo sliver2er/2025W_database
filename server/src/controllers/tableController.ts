@@ -1,13 +1,18 @@
 import { Request, Response } from 'express';
 import * as tableService from '../services/tableService';
+import { AppError } from '../types';
 
 // 모든 테이블 목록 조회
-export const getTables = async (req: Request, res: Response): Promise<void> => {
+export const getTables = async (_req: Request, res: Response): Promise<void> => {
   try {
     const tables = await tableService.getAllTables();
     res.json({ success: true, data: tables });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
+  } catch (error) {
+    const err = error as AppError;
+    res.status(err.statusCode || 500).json({
+      success: false,
+      error: err.message || 'Failed to get tables',
+    });
   }
 };
 
@@ -20,8 +25,12 @@ export const getTableColumns = async (
     const { tableName } = req.params;
     const columns = await tableService.getTableColumns(tableName);
     res.json({ success: true, data: columns });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
+  } catch (error) {
+    const err = error as AppError;
+    res.status(err.statusCode || 500).json({
+      success: false,
+      error: err.message || 'Failed to get table columns',
+    });
   }
 };
 
@@ -37,7 +46,11 @@ export const getTableData = async (
 
     const result = await tableService.getTableData(tableName, page, limit);
     res.json({ success: true, data: result });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
+  } catch (error) {
+    const err = error as AppError;
+    res.status(err.statusCode || 500).json({
+      success: false,
+      error: err.message || 'Failed to get table data',
+    });
   }
 };

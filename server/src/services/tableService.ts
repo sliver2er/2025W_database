@@ -1,19 +1,6 @@
-import { RowDataPacket, ResultSetHeader } from 'mysql2';
+import { RowDataPacket } from 'mysql2';
 import pool from '../config/database';
-
-export interface TableInfo {
-  tableName: string;
-  rowCount: number;
-}
-
-export interface ColumnInfo {
-  Field: string;
-  Type: string;
-  Null: string;
-  Key: string;
-  Default: string | null;
-  Extra: string;
-}
+import { TableInfo, ColumnInfo, DatabaseRecord } from '../types';
 
 // 데이터베이스의 모든 테이블 목록 조회
 export const getAllTables = async (): Promise<TableInfo[]> => {
@@ -49,7 +36,7 @@ export const getTableData = async (
   page: number = 1,
   limit: number = 50
 ): Promise<{
-  data: any[];
+  data: DatabaseRecord[];
   total: number;
   page: number;
   totalPages: number;

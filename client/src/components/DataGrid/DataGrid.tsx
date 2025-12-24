@@ -1,10 +1,10 @@
-import { ColumnInfo } from '../../services/api';
+import { ColumnInfo, DatabaseRecord } from '@/types';
 import './DataGrid.css';
 
 interface DataGridProps {
-  data: any[];
+  data: DatabaseRecord[];
   columns: ColumnInfo[];
-  onDelete?: (row: any) => void;
+  onDelete?: (row: DatabaseRecord) => void;
 }
 
 const DataGrid = ({ data, columns, onDelete }: DataGridProps) => {

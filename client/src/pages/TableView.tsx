@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { tablesApi, dataApi } from '../services/api';
 import DataGrid from '../components/DataGrid/DataGrid';
+import { DatabaseRecord, DatabaseValue } from '../types';
 import './TableView.css';
 
 const TableView = () => {
@@ -29,7 +30,7 @@ const TableView = () => {
       where,
     }: {
       tableName: string;
-      where: Record<string, any>;
+      where: Record<string, DatabaseValue>;
     }) => dataApi.deleteData(tableName, where),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tableData', tableName] });
@@ -37,7 +38,7 @@ const TableView = () => {
     },
   });
 
-  const handleDelete = async (row: any) => {
+  const handleDelete = async (row: DatabaseRecord) => {
     if (!tableName || !columns) return;
 
     const primaryKey = columns.find((col) => col.Key === 'PRI');

@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import * as dataService from '../services/dataService';
+import { AppError } from '../types';
 
 // 데이터 추가
 export const createData = async (
@@ -16,8 +17,12 @@ export const createData = async (
       message: 'Data created successfully',
       insertId,
     });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
+  } catch (error) {
+    const err = error as AppError;
+    res.status(err.statusCode || 500).json({
+      success: false,
+      error: err.message || 'Failed to create data',
+    });
   }
 };
 
@@ -44,8 +49,12 @@ export const updateData = async (
       message: `${affectedRows} row(s) updated successfully`,
       affectedRows,
     });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
+  } catch (error) {
+    const err = error as AppError;
+    res.status(err.statusCode || 500).json({
+      success: false,
+      error: err.message || 'Failed to update data',
+    });
   }
 };
 
@@ -72,8 +81,12 @@ export const deleteData = async (
       message: `${affectedRows} row(s) deleted successfully`,
       affectedRows,
     });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
+  } catch (error) {
+    const err = error as AppError;
+    res.status(err.statusCode || 500).json({
+      success: false,
+      error: err.message || 'Failed to delete data',
+    });
   }
 };
 
@@ -84,7 +97,7 @@ export const getRowById = async (
 ): Promise<void> => {
   try {
     const { tableName } = req.params;
-    const where = req.query;
+    const where = req.query as Record<string, string>;
 
     const row = await dataService.getRowById(tableName, where);
     if (!row) {
@@ -93,7 +106,11 @@ export const getRowById = async (
     }
 
     res.json({ success: true, data: row });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
+  } catch (error) {
+    const err = error as AppError;
+    res.status(err.statusCode || 500).json({
+      success: false,
+      error: err.message || 'Failed to get row',
+    });
   }
 };

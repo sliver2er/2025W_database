@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { queryApi } from '../services/api';
+import { QueryResult, ApiError, DatabaseValue } from '../types';
 import './QueryPage.css';
 
 const QueryPage = () => {
   const [query, setQuery] = useState('');
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<QueryResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -21,9 +22,12 @@ const QueryPage = () => {
     try {
       const data = await queryApi.executeQuery(query);
       setResult(data);
-    } catch (err: any) {
+    } catch (err) {
+      const apiError = err as ApiError;
       setError(
-        err.response?.data?.error || err.message || 'Query execution failed'
+        apiError.response?.data?.message ||
+          apiError.message ||
+          'Query execution failed'
       );
     } finally {
       setIsLoading(false);
@@ -76,9 +80,9 @@ const QueryPage = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {result.rows.map((row: any, index: number) => (
+                  {result.rows.map((row, index: number) => (
                     <tr key={index}>
-                      {Object.values(row).map((value: any, i) => (
+                      {Object.values(row).map((value: DatabaseValue, i) => (
                         <td key={i}>{String(value ?? '')}</td>
                       ))}
                     </tr>

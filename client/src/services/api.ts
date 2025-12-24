@@ -1,5 +1,11 @@
 import axios from 'axios';
-import { TableInfo, ColumnInfo, TableDataResponse } from '../types';
+import {
+  TableInfo,
+  ColumnInfo,
+  TableDataResponse,
+  DatabaseRecord,
+  DatabaseValue,
+} from '../types';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -47,7 +53,7 @@ export const tablesApi = {
 // 데이터 관련 API
 export const dataApi = {
   // 데이터 추가
-  createData: async (tableName: string, data: Record<string, any>) => {
+  createData: async (tableName: string, data: DatabaseRecord) => {
     const response = await apiClient.post(`/data/${tableName}`, data);
     return response.data;
   },
@@ -55,15 +61,18 @@ export const dataApi = {
   // 데이터 수정
   updateData: async (
     tableName: string,
-    data: Record<string, any>,
-    where: Record<string, any>
+    data: DatabaseRecord,
+    where: Record<string, DatabaseValue>
   ) => {
     const response = await apiClient.put(`/data/${tableName}`, { data, where });
     return response.data;
   },
 
   // 데이터 삭제
-  deleteData: async (tableName: string, where: Record<string, any>) => {
+  deleteData: async (
+    tableName: string,
+    where: Record<string, DatabaseValue>
+  ) => {
     const response = await apiClient.delete(`/data/${tableName}`, {
       data: where,
     });
@@ -71,7 +80,10 @@ export const dataApi = {
   },
 
   // 단일 행 조회
-  getRowById: async (tableName: string, where: Record<string, any>) => {
+  getRowById: async (
+    tableName: string,
+    where: Record<string, DatabaseValue>
+  ) => {
     const response = await apiClient.get(`/data/${tableName}/row`, {
       params: where,
     });

@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import * as queryService from '../services/queryService';
+import { AppError } from '../types';
 
 // SQL 쿼리 실행
 export const executeQuery = async (
@@ -29,7 +30,11 @@ export const executeQuery = async (
 
     const result = await queryService.executeQuery(query);
     res.json({ success: true, ...result });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
+  } catch (error) {
+    const err = error as AppError;
+    res.status(err.statusCode || 500).json({
+      success: false,
+      error: err.message || 'Query execution failed',
+    });
   }
 };

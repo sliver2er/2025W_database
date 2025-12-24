@@ -1,8 +1,9 @@
 import { RowDataPacket, ResultSetHeader, FieldPacket } from 'mysql2';
 import pool from '../config/database';
+import { DatabaseError } from '../types';
 
 export interface QueryResult {
-  rows?: any[];
+  rows?: RowDataPacket[];
   fields?: FieldPacket[];
   affectedRows?: number;
   insertId?: number;
@@ -35,8 +36,10 @@ export const executeQuery = async (sqlQuery: string): Promise<QueryResult> => {
       insertId: result.insertId,
       message: `Query executed successfully. ${result.affectedRows} rows affected.`,
     };
-  } catch (error: any) {
-    throw new Error(`Query execution failed: ${error.message}`);
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'Unknown error occurred';
+    throw new DatabaseError(`Query execution failed: ${message}`);
   }
 };
 

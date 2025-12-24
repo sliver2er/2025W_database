@@ -1,10 +1,11 @@
 import { ResultSetHeader, RowDataPacket } from 'mysql2';
 import pool from '../config/database';
+import { DatabaseRecord, WhereClause } from '../types';
 
 // 데이터 삽입
 export const insertData = async (
   tableName: string,
-  data: Record<string, any>
+  data: DatabaseRecord
 ): Promise<number> => {
   const keys = Object.keys(data);
   const values = Object.values(data);
@@ -22,8 +23,8 @@ export const insertData = async (
 // 데이터 수정
 export const updateData = async (
   tableName: string,
-  data: Record<string, any>,
-  whereClause: Record<string, any>
+  data: DatabaseRecord,
+  whereClause: WhereClause
 ): Promise<number> => {
   const setClause = Object.keys(data)
     .map((key) => `${key} = ?`)
@@ -44,7 +45,7 @@ export const updateData = async (
 // 데이터 삭제
 export const deleteData = async (
   tableName: string,
-  whereClause: Record<string, any>
+  whereClause: WhereClause
 ): Promise<number> => {
   const whereKeys = Object.keys(whereClause);
   const whereString = whereKeys.map((key) => `${key} = ?`).join(' AND ');
@@ -61,8 +62,8 @@ export const deleteData = async (
 // 단일 행 조회
 export const getRowById = async (
   tableName: string,
-  whereClause: Record<string, any>
-): Promise<any> => {
+  whereClause: WhereClause
+): Promise<DatabaseRecord | null> => {
   const whereKeys = Object.keys(whereClause);
   const whereString = whereKeys.map((key) => `${key} = ?`).join(' AND ');
   const values = Object.values(whereClause);
